@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model bussiness_tbl {
+  id                   Int      @id @default(autoincrement()) @db.UnsignedInt
+  b_name               String?  @db.VarChar(255)
+  business_description String?  @db.Text
+  address              String?  @db.VarChar(255)
+  phone                String?  @db.VarChar(15)
+  user_id              Int?     @db.UnsignedInt
+  category_id          Int?     @db.UnsignedInt
+  country_id           Int?     @db.UnsignedInt
+  state_id             Int?     @db.UnsignedInt
+  city_id              Int?     @db.UnsignedInt
+  created_at           DateTime @default(now()) @db.Timestamp(0)
+}
+
+model bussinesscategories_tbl {
+  id             Int     @id @default(autoincrement()) @db.UnsignedInt
+  bcategory_name String? @unique(map: "bcategory_name") @db.VarChar(255)
+}
+
+model cities_tbl {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  city_name String? @unique(map: "city_name") @db.VarChar(255)
+  state_id  Int     @db.UnsignedInt
+}
+
+model countries_tbl {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  country_name String? @unique(map: "country_name") @db.VarChar(255)
+}
+
+model favourites_tbl {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  user_id      Int      @db.UnsignedInt
+  bussiness_id Int      @db.UnsignedInt
+  created_at   DateTime @default(now()) @db.Timestamp(0)
+}
+
+model images_tbl {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  bussiness_id Int      @db.UnsignedInt
+  image_url    String   @db.VarChar(255)
+  uploaded_at  DateTime @default(now()) @db.Timestamp(0)
+}
+
+model reviews_tbl {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  bussiness_id Int      @db.UnsignedInt
+  user_id      Int      @db.UnsignedInt
+  rating       Int?
+  review_txt   String?  @db.VarChar(255)
+  created_at   DateTime @default(now()) @db.Timestamp(0)
+}
+
+model roles_tbl {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  role_name String? @db.VarChar(255)
+}
+
+model states_tbl {
+  id         Int     @id @default(autoincrement()) @db.UnsignedInt
+  state_name String? @unique(map: "state_name") @db.VarChar(255)
+  country_id Int     @db.UnsignedInt
+}
+
+model users_tbl {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  name       String   @db.VarChar(100)
+  email      String   @unique(map: "email") @db.VarChar(150)
+  password   String   @db.VarChar(255)
+  phone      String?  @db.VarChar(15)
+  role_id    Int      @default(3) @db.UnsignedInt
+  created_at DateTime @default(now()) @db.Timestamp(0)
+}
